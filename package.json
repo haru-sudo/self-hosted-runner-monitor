@@ -1,7 +1,7 @@
 {
   "name": "self-hosted-runner-monitor",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Desktop / tray monitor for GitHub Actions self-hosted runners",
   "license": "MIT",
   "scripts": {

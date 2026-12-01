@@ -53,16 +53,14 @@
 
 | OS | ファイル |
 |---|---|
-| Windows | `Runner.Monitor_1.0.0_x64-setup.exe`（または `.msi`） |
-| macOS（Apple シリコン） | `Runner.Monitor_1.0.0_aarch64.dmg` |
-| macOS（Intel） | `Runner.Monitor_1.0.0_x64.dmg` |
+| Windows | `Runner.Monitor_1.0.1_x64-setup.exe`（または `.msi`） |
+| macOS（Apple シリコン） | `Runner.Monitor_1.0.1_aarch64.dmg` |
+| macOS（Intel） | `Runner.Monitor_1.0.1_x64.dmg` |
 | Linux | `.AppImage` / `.deb` |
 
 > [!NOTE]
-> まだコード署名をしていないため、初回の起動で警告が出ることがあります。
-> - **Windows**: SmartScreen の画面が出たら「詳細情報 → 実行」を選んでください。
-> - **macOS**: 「壊れているため開けません」などと出たら、一度だけ次を実行してください。
->   `xattr -dr com.apple.quarantine "/Applications/Runner Monitor.app"`
+> macOS 版は Apple の署名と公証を受けているので、ほかのダウンロードしたアプリと同じように開けます。
+> Windows 版はまだコード署名をしていないため、初回の起動で SmartScreen の画面が出たら「詳細情報 → 実行」を選んでください。
 
 ## はじめかた
 
