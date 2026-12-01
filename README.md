@@ -132,6 +132,26 @@ Settings are stored as JSON here (also shown at the bottom of the Settings dialo
 
 The token is stored in this file in plain text (readable only by your user on macOS and Linux). If you prefer, leave it empty and use the `GITHUB_TOKEN` environment variable.
 
+## Privacy
+
+Runner Monitor does not send any information to other networked systems unless you ask it to.
+
+- Without a token, it only reads files and the process list on your own computer. It makes no network requests.
+- If you set a GitHub token, it calls only the GitHub REST API (`api.github.com`, or your GitHub Enterprise Server if the runner is registered there) to read the jobs of the workflow run your runner is executing.
+- There is no telemetry, analytics or crash reporting.
+
+## Uninstall
+
+Turn off **Start at login** in Settings first, so that no login item is left behind. Then quit the app from the tray menu and remove it:
+
+| OS | How to remove |
+|---|---|
+| Windows | Settings → Apps → Installed apps → **Runner Monitor** → Uninstall |
+| macOS | Drag **Runner Monitor** from Applications to the Trash |
+| Linux | Delete the `.AppImage` file, or remove the `.deb` / `.rpm` package with your package manager |
+
+To also remove your settings (including a saved token), delete the folder that holds the [settings file](#settings-file).
+
 ## Build from source
 
 You need [Rust](https://rustup.rs/) (stable), [Node.js](https://nodejs.org/) 18 or later, and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
