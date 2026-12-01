@@ -1,0 +1,18 @@
+[package]
+name = "runner-monitor-core"
+description = "Reads GitHub Actions self-hosted runner state from its _diag logs, processes and the GitHub API"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+chrono = { version = "0.4.45", features = ["serde"] }
+regex = "1.13.2"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sysinfo = "0.40.5"
+ureq = { version = "2", features = ["json", "native-certs", "proxy-from-env"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runner Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="overall-dot" id="overall-dot"></span>
+      <h1 data-i18n="title">Runner Monitor</h1>
+      <span class="overall-text" id="overall-text"></span>
+    </div>
+    <div class="actions">
+      <span class="updated" id="updated"></span>
+      <button class="icon-btn" id="btn-refresh" data-i18n-title="refresh" title="Refresh">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3a5 5 0 1 0 4.546 2.914.75.75 0 1 1 1.364-.624A6.5 6.5 0 1 1 8 1.5V.25a.25.25 0 0 1 .41-.192l2.36 1.966a.25.25 0 0 1 0 .384L8.41 4.374A.25.25 0 0 1 8 4.182z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-settings" data-i18n-title="settings" title="Settings">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8.2 8.2 0 0 1 .701.031C9.444.095 9.99.645 10.16 1.29l.288 1.107c.018.066.079.158.212.224.231.114.454.243.668.386.123.082.233.09.299.071l1.103-.303c.644-.176 1.392.021 1.82.63.27.385.506.792.704 1.218.315.675.111 1.422-.364 1.891l-.814.806c-.049.048-.098.147-.088.294.016.257.016.515 0 .772-.01.147.038.246.088.294l.814.806c.475.469.679 1.216.364 1.891a7.977 7.977 0 0 1-.704 1.217c-.428.61-1.176.807-1.82.63l-1.102-.302c-.067-.019-.177-.011-.3.071a5.909 5.909 0 0 1-.668.386c-.133.066-.194.158-.211.224l-.29 1.106c-.168.646-.715 1.196-1.458 1.26a8.006 8.006 0 0 1-1.402 0c-.743-.064-1.289-.614-1.458-1.26l-.289-1.106c-.018-.066-.079-.158-.212-.224a5.738 5.738 0 0 1-.668-.386c-.123-.082-.233-.09-.299-.071l-1.103.303c-.644.176-1.392-.021-1.82-.63a8.12 8.12 0 0 1-.704-1.218c-.315-.675-.111-1.422.363-1.891l.815-.806c.05-.048.098-.147.088-.294a6.214 6.214 0 0 1 0-.772c.01-.147-.038-.246-.088-.294l-.815-.806C.635 6.045.431 5.298.746 4.623a7.92 7.92 0 0 1 .704-1.217c.428-.61 1.176-.807 1.82-.63l1.102.302c.067.019.177.011.3-.071.214-.143.437-.272.668-.386.133-.066.194-.158.211-.224l.29-1.106C6.009.645 6.556.095 7.299.03 7.53.01 7.764 0 8 0Zm-.571 1.525c-.036.003-.108.036-.137.146l-.289 1.105c-.147.561-.549.967-.998 1.189-.173.086-.34.183-.5.29-.417.278-.97.423-1.529.27l-1.103-.303c-.109-.03-.175.016-.195.045-.22.312-.412.644-.573.99-.014.031-.021.11.059.19l.815.806c.411.406.562.957.53 1.456a4.709 4.709 0 0 0 0 .582c.032.499-.119 1.05-.53 1.456l-.815.806c-.081.08-.073.159-.059.19.162.346.353.677.573.989.02.03.085.076.195.046l1.102-.303c.56-.153 1.113-.008 1.53.27.161.107.328.204.501.29.447.222.85.629.997 1.189l.289 1.105c.029.109.101.143.137.146a6.6 6.6 0 0 0 1.142 0c.036-.003.108-.036.137-.146l.289-1.105c.147-.561.549-.967.998-1.189.173-.086.34-.183.5-.29.417-.278.97-.423 1.529-.27l1.103.303c.109.029.175-.016.195-.045.22-.313.411-.644.573-.99.014-.031.021-.11-.059-.19l-.815-.806c-.411-.406-.562-.957-.53-1.456a4.709 4.709 0 0 0 0-.582c-.032-.499.119-1.05.53-1.456l.815-.806c.081-.08.073-.159.059-.19a6.464 6.464 0 0 0-.573-.989c-.02-.03-.085-.076-.195-.046l-1.102.303c-.56.153-1.113.008-1.53-.27a4.44 4.44 0 0 0-.501-.29c-.447-.222-.85-.629-.997-1.189l-.289-1.105c-.029-.11-.101-.143-.137-.146a6.6 6.6 0 0 0-1.142 0ZM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9.5 8a1.5 1.5 0 1 0-3.001.001A1.5 1.5 0 0 0 9.5 8Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="warnings"></div>
+  <main id="runners" class="runners" aria-live="polite"></main>
+
+  <dialog id="settings-dialog">
+    <form method="dialog" id="settings-form">
+      <h2 data-i18n="settings">Settings</h2>
+
+      <section>
+        <h3 data-i18n="s_runners">Runners</h3>
+        <label class="check"><input type="checkbox" id="s-auto"> <span data-i18n="s_auto">Find runners automatically (running processes and common folders)</span></label>
+        <p class="hint" data-i18n="s_dirs_hint">Add the runner folder (the one that contains <code>.runner</code> and <code>_diag</code>) if it is not found automatically.</p>
+        <ul id="s-dirs" class="dir-list"></ul>
+        <div class="row">
+          <input type="text" id="s-dir-input" data-i18n-placeholder="s_dir_placeholder" placeholder="C:\actions-runner">
+          <button type="button" id="s-dir-add" data-i18n="add">Add</button>
+          <button type="button" id="s-dir-browse" data-i18n="browse">Browse…</button>
+        </div>
+      </section>
+
+      <section>
+        <h3 data-i18n="s_github">GitHub API (optional)</h3>
+        <p class="hint" data-i18n="s_token_hint">With a token, the current job shows every step with live status. A fine-grained token with read-only "Actions" permission is enough. Without it, progress is read from local logs.</p>
+        <div class="row">
+          <input type="password" id="s-token" autocomplete="off" spellcheck="false">
+          <button type="button" id="s-token-clear" data-i18n="clear">Clear</button>
+        </div>
+        <p class="hint" id="s-token-state"></p>
+      </section>
+
+      <section>
+        <h3 data-i18n="s_notify">Notifications</h3>
+        <label class="check"><input type="checkbox" id="s-n-finish"> <span data-i18n="s_n_finish">When a job finishes</span></label>
+        <label class="check"><input type="checkbox" id="s-n-start"> <span data-i18n="s_n_start">When a job starts</span></label>
+        <label class="check"><input type="checkbox" id="s-n-offline"> <span data-i18n="s_n_offline">When a runner goes offline</span></label>
+      </section>
+
+      <section>
+        <h3 data-i18n="s_general">General</h3>
+        <label class="check"><input type="checkbox" id="s-autostart"> <span data-i18n="s_autostart">Start at login (in the tray)</span></label>
+        <div class="grid2">
+          <label><span data-i18n="s_interval">Refresh interval (seconds)</span><input type="number" id="s-interval" min="1" max="60"></label>
+          <label><span data-i18n="s_history">Recent jobs to show</span><input type="number" id="s-history" min="1" max="200"></label>
+          <label><span data-i18n="s_lang">Language</span>
+            <select id="s-lang">
+              <option value="auto" data-i18n="auto">Auto</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint" id="s-path"></p>
+      </section>
+
+      <p class="error" id="s-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="s-cancel" data-i18n="cancel">Cancel</button>
+        <button type="submit" class="primary" id="s-save" data-i18n="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
