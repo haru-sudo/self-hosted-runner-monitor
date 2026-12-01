@@ -1,0 +1,87 @@
+name: Runner detection problem
+description: A runner is not found, or its state, job or steps are shown wrongly
+title: "[Detection] "
+labels: ["detection"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The app reads the runner's `_diag` logs and running processes.
+        Log formats can differ between runner versions, so a short log excerpt helps a lot.
+        **Remove tokens, private repository names and internal host names before pasting.**
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: Symptom
+      options:
+        - Runner is not listed
+        - Wrong state (busy / idle / offline)
+        - Shown with "?"
+        - Current job or steps are wrong or missing
+        - Recent jobs are wrong or missing
+        - GitHub API error
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Details
+      description: What is shown and what the actual state is
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: runner-version
+    attributes:
+      label: Runner version
+      description: Output of `.\config.cmd --version` (Windows) or `./config.sh --version` (macOS / Linux) in the runner folder
+      placeholder: e.g. 2.321.0
+  - type: dropdown
+    id: how
+    attributes:
+      label: How the runner is started
+      options:
+        - run.cmd / run.sh in a terminal
+        - Windows service
+        - macOS launchd (svc.sh)
+        - Linux systemd (svc.sh)
+        - Docker or another container
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Runner folder
+      placeholder: e.g. C:\actions-runner
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt
+      description: |
+        Lines around the problem from `_diag/Runner_*.log` and `_diag/Worker_*.log`.
+        Lines containing `WRITE LINE`, `Running job`, `completed with result`, `Processing step` or `Step result` are the most useful.
+      render: text
+  - type: textarea
+    id: snapshot
+    attributes:
+      label: Snapshot output (optional)
+      description: If you can build from source, the output of `cargo run -p runner-monitor-core --example snapshot -- <runner folder>`
+      render: json
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Checks
+      options:
+        - label: I removed tokens and private names
+          required: true

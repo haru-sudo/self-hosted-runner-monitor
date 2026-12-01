@@ -1,0 +1,16 @@
+name: Question
+description: Not sure how to use, configure or install it
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: textarea
+    id: q
+    attributes:
+      label: What you want to know
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: Which part of the README you read, what you did and what happened

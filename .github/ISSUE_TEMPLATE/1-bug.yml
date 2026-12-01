@@ -1,0 +1,71 @@
+name: Bug report
+description: Something does not work, looks wrong, or a notification does not arrive
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting!
+        **Do not include tokens, private repository names or internal host names.** Blur them in screenshots before attaching.
+        If a runner is **not found or shows the wrong state**, please use the "Runner detection problem" template instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Which screen, what you did, and what happened
+      placeholder: e.g. I turned on "Start at login" in Settings and clicked Save, then an error appeared
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See the error
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - Windows 11
+        - Windows 10
+        - Windows Server
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: App version (shown at the bottom of Settings), OS version, etc.
+      placeholder: e.g. 1.0.0 / Windows 11 24H2
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message
+      description: Messages shown in the window or notifications (remove secrets)
+      render: text
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Checks
+      options:
+        - label: I removed tokens and private names
+          required: true
+        - label: I searched for existing issues
+          required: true

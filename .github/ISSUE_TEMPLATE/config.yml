@@ -1,0 +1,6 @@
+# Disable blank issues so that reporters pick a template
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/haru-sudo/self-hosted-runner-monitor/security/advisories/new
+    about: Please report vulnerabilities privately here, not in a public issue.

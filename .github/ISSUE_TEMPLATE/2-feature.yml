@@ -1,0 +1,36 @@
+name: Feature request
+description: An idea for a new feature or an improvement
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is hard to do today (describe the problem before the solution)
+      placeholder: e.g. I notice failed jobs too late
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      placeholder: e.g. Play a sound only when a job fails
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Your setup
+      description: Number of runners, OS, personal or company use, etc. Helps judge whether it is useful to others
+  - type: textarea
+    id: alt
+    attributes:
+      label: Workarounds or alternatives
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Checks
+      options:
+        - label: I searched for existing issues
+          required: true
