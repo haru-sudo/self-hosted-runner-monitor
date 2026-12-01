@@ -2992,7 +2992,7 @@ dependencies = [
 
 [[package]]
 name = "runner-monitor-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "chrono",
  "regex",
@@ -3211,7 +3211,7 @@ dependencies = [
 
 [[package]]
 name = "self-hosted-runner-monitor"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "chrono",
  "runner-monitor-core",

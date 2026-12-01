@@ -53,16 +53,14 @@ Download the file for your OS from [Releases](https://github.com/haru-sudo/self-
 
 | OS | File |
 |---|---|
-| Windows | `Runner.Monitor_1.0.0_x64-setup.exe` (or `.msi`) |
-| macOS (Apple Silicon) | `Runner.Monitor_1.0.0_aarch64.dmg` |
-| macOS (Intel) | `Runner.Monitor_1.0.0_x64.dmg` |
+| Windows | `Runner.Monitor_1.0.1_x64-setup.exe` (or `.msi`) |
+| macOS (Apple Silicon) | `Runner.Monitor_1.0.1_aarch64.dmg` |
+| macOS (Intel) | `Runner.Monitor_1.0.1_x64.dmg` |
 | Linux | `.AppImage` / `.deb` |
 
 > [!NOTE]
-> The builds are not code-signed yet, so you may see a warning the first time you open the app.
-> - **Windows**: if SmartScreen appears, choose *More info → Run anyway*.
-> - **macOS**: if macOS says the app is damaged or cannot be opened, run this once:
->   `xattr -dr com.apple.quarantine "/Applications/Runner Monitor.app"`
+> The macOS app is signed and notarized by Apple, so it opens like any other downloaded app.
+> The Windows installer is not code-signed yet: if SmartScreen appears the first time you run it, choose *More info → Run anyway*.
 
 ## Getting started
 
