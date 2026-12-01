@@ -40,13 +40,41 @@ jobs:
           targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
       - uses: Swatinem/rust-cache@v2
       - run: npm ci
+      # Sign and notarize the macOS app when the Apple secrets are set; otherwise build unsigned as before.
+      # Tauri checks only whether these variables exist, so they are exported only when they have a value.
+      - name: macOS signing
+        if: runner.os == 'macOS'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -z "$APPLE_CERTIFICATE" ] || [ -z "$APPLE_CERTIFICATE_PASSWORD" ]; then
+            echo "::notice::APPLE_CERTIFICATE is not set; building an unsigned macOS app."
+            exit 0
+          fi
+          {
+            printf 'APPLE_CERTIFICATE=%s\n' "$(printf '%s' "$APPLE_CERTIFICATE" | tr -d ' \r\n')"
+            printf 'APPLE_CERTIFICATE_PASSWORD=%s\n' "$APPLE_CERTIFICATE_PASSWORD"
+          } >> "$GITHUB_ENV"
+          if [ -n "$APPLE_ID" ] && [ -n "$APPLE_PASSWORD" ] && [ -n "$APPLE_TEAM_ID" ]; then
+            {
+              printf 'APPLE_ID=%s\n' "$APPLE_ID"
+              printf 'APPLE_PASSWORD=%s\n' "$APPLE_PASSWORD"
+              printf 'APPLE_TEAM_ID=%s\n' "$APPLE_TEAM_ID"
+            } >> "$GITHUB_ENV"
+          else
+            echo "::warning::APPLE_ID, APPLE_PASSWORD or APPLE_TEAM_ID is not set; the app is signed but not notarized."
+          fi
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
           releaseName: "Runner Monitor ${{ github.ref_name }}"
-          releaseBody: "See the README for installation notes. The builds are not code-signed yet, so you may see a warning the first time you open the app."
+          releaseBody: "See the README for installation notes."
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
